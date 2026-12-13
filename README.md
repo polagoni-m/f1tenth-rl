@@ -16,7 +16,7 @@
 | Best mean reward (SAC) | **0.289** |
 | Best mean speed (SAC) | **2.89 m/s** |
 | Peak instantaneous speed (TD3) | **3.0 m/s** |
-| Reward gain over best classical baseline | **~2×** |
+| Reward gain over best classical baseline | **1.48×** (SAC 0.289 vs. pure pursuit 0.196; 1.89× vs. reactive LiDAR 0.153) |
 | Episode timesteps used (off-policy) | 50,000 |
 
 ---
@@ -79,8 +79,8 @@ r_abl(s, a) = 0.1 · vx − 0.1 · |δ| − 10.0 · 𝟙[collision]
 |---|---|---|---|---|---|
 | Reactive LiDAR | low | low | — | n/a | poor |
 | Pure Pursuit | low | low | — | n/a | poor |
-| **PPO** | 0.138 | 1.376 m/s | 1.7 m/s | medium | severely degrades |
-| **SAC** | **0.289** | **2.891 m/s** | 2.95 m/s | high | **robust** |
+| **PPO** | 0.138 | 1.376 m/s | 1.49 m/s | medium | severely degrades |
+| **SAC** | **0.289** | **2.891 m/s** | 2.97 m/s | high | **robust** |
 | **TD3** | 0.260 | 2.74 m/s | **3.0 m/s** | medium-high | moderate |
 
 See `report/Final_Project_Report.pdf` for the full analysis with learning curves, trajectory plots, and ablation breakdowns.
