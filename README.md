@@ -13,8 +13,8 @@
 
 | Metric | Value |
 |---|---|
-| Best mean reward (SAC) | **0.289** |
-| Best mean speed (SAC) | **2.89 m/s** |
+| SAC mean reward | **0.289** |
+| SAC mean speed | **2.89 m/s** |
 | Peak instantaneous speed (TD3) | **3.0 m/s** (report §6.3) |
 | Reward gain over classical baselines (SAC) | **~1.5×** vs. Pure Pursuit / **~1.9×** vs. reactive (mean reward 0.289 vs. 0.196 / 0.153) |
 | Episode timesteps used (off-policy) | 50,000 |
@@ -77,11 +77,11 @@ r_abl(s, a) = 0.1 · vx − 0.1 · |δ| − 10.0 · 𝟙[collision]
 
 | Algorithm | Mean Reward | Mean Speed | Peak Speed | Stability (across seeds) | Berlin Generalization |
 |---|---|---|---|---|---|
-| Reactive LiDAR | low | low | — | n/a | poor |
-| Pure Pursuit | low | low | — | n/a | poor |
+| Reactive LiDAR | 0.153 | 1.534 m/s | 1.98 m/s | n/a | — |
+| Pure Pursuit | 0.196 | 1.958 m/s | 2.00 m/s | n/a | — |
 | **PPO** | 0.138 | 1.376 m/s | 1.49 m/s | medium | severely degrades |
 | **SAC** | **0.289** | **2.891 m/s** | 2.97 m/s | high | **robust** |
-| **TD3** | 0.260 | 2.74 m/s | **3.0 m/s** | medium-high | moderate |
+| **TD3** | 0.293 | 2.932 m/s | **3.0 m/s** | medium-high | moderate |
 
 The TD3 row is from the report (§6.3), the stability column from §6.4 and the Berlin column from §6.5. See `report/Final_Project_Report.pdf` for the full analysis with learning curves, trajectory plots, and ablation breakdowns.
 
