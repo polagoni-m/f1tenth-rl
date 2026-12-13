@@ -48,6 +48,9 @@ def test_ppo_hyperparameters_match_readme(ppo):
     assert ppo.batch_size == 64
     assert ppo.n_steps == 1024
     assert ppo.clip_range(1.0) == pytest.approx(0.2)
+    assert ppo.learning_rate == pytest.approx(3e-4)
+    # 20K requested; PPO finishes the last 1024-step rollout, so 20 * 1024 steps were run.
+    assert ppo.num_timesteps == 20 * 1024
 
 
 def test_sac_hyperparameters_match_readme(sac):
@@ -55,6 +58,8 @@ def test_sac_hyperparameters_match_readme(sac):
     assert sac.batch_size == 256
     assert sac.buffer_size == 100_000
     assert sac.tau == pytest.approx(0.005)
+    assert sac.learning_rate == pytest.approx(3e-4)
+    assert sac.num_timesteps == 50_000
 
 
 def test_ppo_forward_pass_shapes(ppo):
