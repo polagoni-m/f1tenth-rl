@@ -15,8 +15,8 @@
 |---|---|
 | Best mean reward (SAC) | **0.289** |
 | Best mean speed (SAC) | **2.89 m/s** |
-| Peak instantaneous speed (TD3) | **3.0 m/s** |
-| Reward gain over best classical baseline | **1.48×** (SAC 0.289 vs. pure pursuit 0.196; 1.89× vs. reactive LiDAR 0.153) |
+| Peak instantaneous speed (TD3) | **3.0 m/s** (report §6.3) |
+| Reward gain over classical baselines (SAC) | **~1.5×** vs. Pure Pursuit / **~1.9×** vs. reactive (mean reward 0.289 vs. 0.196 / 0.153) |
 | Episode timesteps used (off-policy) | 50,000 |
 
 ---
@@ -29,9 +29,9 @@ The evaluation spans five complementary axes:
 
 1. **Sample efficiency** — how fast each algorithm learns
 2. **Final on-track performance** — reward, speed, collision rate
-3. **Multi-seed stability** — variance across random seeds
-4. **Generalization** — performance on an unseen Berlin track
-5. **Reward shaping ablation** — effect of a steering-magnitude penalty
+3. **Multi-seed stability** — variance across random seeds (report §6.4)
+4. **Generalization** — performance on an unseen Berlin track (report §6.5)
+5. **Reward shaping ablation** — effect of a steering-magnitude penalty (report §6.6)
 
 The headline finding: **off-policy methods substantially outperform on-policy PPO and the classical baselines.** SAC delivers smooth, fast, stable racing on both the training track and the unseen Berlin track. PPO learns less efficiently and degrades sharply when generalizing.
 
@@ -66,7 +66,7 @@ The headline finding: **off-policy methods substantially outperform on-policy PP
 r(s, a) = 0.1 · vx − 10.0 · 𝟙[collision]
 ```
 
-For the ablation study, we add a steering penalty:
+For the ablation study (report §6.6), we add a steering penalty:
 ```
 r_abl(s, a) = 0.1 · vx − 0.1 · |δ| − 10.0 · 𝟙[collision]
 ```
@@ -83,7 +83,7 @@ r_abl(s, a) = 0.1 · vx − 0.1 · |δ| − 10.0 · 𝟙[collision]
 | **SAC** | **0.289** | **2.891 m/s** | 2.97 m/s | high | **robust** |
 | **TD3** | 0.260 | 2.74 m/s | **3.0 m/s** | medium-high | moderate |
 
-See `report/Final_Project_Report.pdf` for the full analysis with learning curves, trajectory plots, and ablation breakdowns.
+The TD3 row is from the report (§6.3), the stability column from §6.4 and the Berlin column from §6.5. See `report/Final_Project_Report.pdf` for the full analysis with learning curves, trajectory plots, and ablation breakdowns.
 
 ---
 
