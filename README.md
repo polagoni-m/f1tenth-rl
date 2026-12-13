@@ -1,5 +1,7 @@
 # F1TENTH RL — Deep RL for Autonomous Racing
 
+[![CI](https://github.com/polagoni-m/f1tenth-rl/actions/workflows/ci.yml/badge.svg)](https://github.com/polagoni-m/f1tenth-rl/actions/workflows/ci.yml)
+
 > Systematic empirical comparison of PPO, SAC, and TD3 against classical baselines (Pure Pursuit, reactive LiDAR) on the F1TENTH Gym simulator.
 
 **Course:** CS 5180 — Reinforcement Learning & Sequential Decision Making (Spring 2026, Northeastern University)
@@ -167,6 +169,29 @@ python baseline_reactive.py
 | Buffer size | — | 100K | 100K |
 | Timesteps | 20K | 50K | 50K |
 | Network | MLP | MLP | MLP |
+
+---
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt   # CPU-only PyTorch
+pytest                                # run from the repository root
+```
+
+The suite runs on CPU in under a minute and does not need the F1TENTH Gym
+simulator: `tests/fake_f110.py` stands in for it with the same reset/step API and
+observation keys (a kinematic bicycle in a straight corridor with a 1080-beam,
+270° LiDAR). The tests check this repo's code around the simulator; they do not
+re-validate the simulator's vehicle dynamics or the racing results.
+
+- `tests/test_wrapper.py`: LiDAR downsampling (1080 → 108 beams), the 111-D state, the reward `0.1·vx − 10·collision`, and termination
+- `tests/test_sb3_env.py`: Gymnasium API, action/observation spaces, and actions reaching the simulator in physical units
+- `tests/test_baselines.py`: the reactive LiDAR policy and the lookahead controller (steering direction, clipping, speed schedules)
+- `tests/test_policies.py`: loads the committed PPO and SAC checkpoints in `models/` and checks network shapes, action bounds, and short deterministic rollouts
+- `tests/test_results.py`: checks the logged evaluation arrays in `plots/*.npy` against the reward function and the mean reward/speed in the results table
+
+CI (GitHub Actions) runs `ruff` (error-level rules only) and `pytest` on Python 3.10.
 
 ---
 
